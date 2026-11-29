@@ -90,7 +90,7 @@ npm test                # unit + integration, mock OSV, no network (Vitest)
 npm run typecheck       # tsc --noEmit
 npm run lint
 npm run test:live       # opt-in smoke test against the real api.osv.dev
-npx vitest run --coverage
+npm test -- --coverage
 ```
 
 The default suite is hermetic:

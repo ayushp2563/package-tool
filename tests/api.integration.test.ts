@@ -46,7 +46,7 @@ describe("HTTP API", () => {
 
   it("reports mode and token configuration without exposing the token", async () => {
     process.env.GITHUB_TOKEN = "ghp_should_not_leak";
-    const body = await (await routes.health.GET()).json();
+    const body = await (await routes.health.GET(new Request("http://localhost/api/health"))).json();
     delete process.env.GITHUB_TOKEN;
     expect(body).toEqual({ status: "ok", osvMode: "mock", githubTokenConfigured: true });
   });

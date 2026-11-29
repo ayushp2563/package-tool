@@ -37,12 +37,13 @@ export function FindingsTable({ findings }: { findings: Finding[] }) {
                   {!f.direct && <Badge variant="outline">transitive</Badge>}
                   {f.dev && <Badge variant="outline">dev</Badge>}
                 </div>
+                <div className="pt-0.5 font-mono text-[11px] text-muted-foreground">{f.manifestPath}</div>
               </TableCell>
               <TableCell className="font-mono text-xs">{f.installedVersion}</TableCell>
               <TableCell className="font-mono text-xs">
                 {f.fixedVersion ?? <span className="text-muted-foreground">no fix listed</span>}
               </TableCell>
-              <TableCell className="max-w-md whitespace-normal">
+              <TableCell className="min-w-56 max-w-md whitespace-normal">
                 <a
                   href={f.url}
                   target="_blank"

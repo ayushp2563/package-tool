@@ -55,7 +55,7 @@ export function AddProjectForm({ busy, githubTokenConfigured, onAdd }: Props) {
                 aria-label="Local project path"
                 placeholder="/home/you/code/my-app  or  ./fixtures/node-vulnerable"
                 value={path}
-                onChange={(e) => setPath(e.target.value)}
+                onChange={(e) => { setPath(e.target.value); setError(null); }}
                 disabled={busy}
               />
               <Button type="submit" disabled={busy || !path.trim()}>
@@ -70,7 +70,7 @@ export function AddProjectForm({ busy, githubTokenConfigured, onAdd }: Props) {
                 aria-label="Parent folder path"
                 placeholder="/home/you/code  (every sub-folder with a manifest is added)"
                 value={parent}
-                onChange={(e) => setParent(e.target.value)}
+                onChange={(e) => { setParent(e.target.value); setError(null); }}
                 disabled={busy}
               />
               <Button type="submit" disabled={busy || !parent.trim()}>
@@ -85,7 +85,7 @@ export function AddProjectForm({ busy, githubTokenConfigured, onAdd }: Props) {
                 aria-label="GitHub repository URL"
                 placeholder="https://github.com/owner/repo"
                 value={url}
-                onChange={(e) => setUrl(e.target.value)}
+                onChange={(e) => { setUrl(e.target.value); setError(null); }}
                 disabled={busy}
               />
               <Button type="submit" disabled={busy || !url.trim()}>
